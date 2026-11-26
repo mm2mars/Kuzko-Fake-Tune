@@ -165,11 +165,11 @@ KuzkoFakeTuneEditor::KuzkoFakeTuneEditor (KuzkoFakeTuneProcessor& p)
     natAtt = std::make_unique<SliderAtt> (proc.apvts, "natural", natural);
 
     setupLinear (pitch, pitchAtt, "pitch",
-                 "Pitch Humanize : petites dérives lentes et irrégulières de hauteur (jusqu'à environ 20 cents).");
+                 "Pitch Humanize : petites dérives lentes et irrégulières de hauteur (jusqu'à environ 40 cents).");
     setupLinear (timing, timingAtt, "timing",
-                 "Timing Humanize : petites irrégularités de timing (jusqu'à environ 2,5 ms). Ne lisse pas les marches de l'autotune.");
+                 "Timing Humanize : petites irrégularités de timing (jusqu'à environ 4 ms). Ne lisse pas les marches de l'autotune.");
     setupLinear (vibrato, vibAtt, "vibrato",
-                 "Vibrato Recovery : ajoute un vibrato léger (jusqu'à environ 35 cents) uniquement sur les notes tenues. Il ne restaure pas le vibrato d'origine.");
+                 "Vibrato Recovery : ajoute un vibrato léger (jusqu'à environ 60 cents) uniquement sur les notes tenues. Il ne restaure pas le vibrato d'origine.");
     setupLinear (mix, mixAtt, "mix",
                  "Mix : dosage entre le signal traité (100 %) et le signal original (0 %).");
 

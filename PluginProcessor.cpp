@@ -14,11 +14,11 @@ AudioProcessorValueTreeState::ParameterLayout KuzkoFakeTuneProcessor::createLayo
     };
 
     // Réglages par défaut doux
-    p.push_back (pct ("natural", "Natural", 42.f));
-    p.push_back (pct ("pitch", "Pitch Humanize", 60.f));
+    p.push_back (pct ("natural", "Natural", 65.f));
+    p.push_back (pct ("pitch", "Pitch Humanize", 70.f));
     p.push_back (pct ("timing", "Timing Humanize", 50.f));
-    p.push_back (pct ("vibrato", "Vibrato Recovery", 50.f));
-    p.push_back (pct ("mix", "Mix", 68.f));
+    p.push_back (pct ("vibrato", "Vibrato Recovery", 70.f));
+    p.push_back (pct ("mix", "Mix", 80.f));
     p.push_back (std::make_unique<AudioParameterBool> (ParameterID { "bypass", 1 }, "Bypass", false));
     p.push_back (std::make_unique<AudioParameterBool> (ParameterID { "ab", 1 }, "A/B (original)", false));
 

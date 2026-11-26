@@ -19,16 +19,16 @@ public:
     struct Params
     {
         // toutes les valeurs de 0 à 1
-        float natural = 0.42f, pitch = 0.60f, timing = 0.50f, vibrato = 0.50f, mix = 0.68f;
+        float natural = 0.65f, pitch = 0.70f, timing = 0.50f, vibrato = 0.70f, mix = 0.80f;
         bool bypass = false;   // plugin coupé (signal original aligné)
         bool ab = false;       // écoute A/B : true = signal original, false = signal traité
     };
 
     static constexpr int   kMaxCh         = 2;
-    static constexpr float kPitchMaxCents = 20.0f;   // dérive de hauteur maximale (crête)
-    static constexpr float kVibMaxCents   = 35.0f;   // vibrato maximal (crête)
-    static constexpr float kTimingMaxMs   = 2.5f;    // dérive de timing maximale (crête)
-    static constexpr float kDelayMs       = 8.0f;    // retard de base = latence du plugin
+    static constexpr float kPitchMaxCents = 40.0f;   // dérive de hauteur maximale (crête)
+    static constexpr float kVibMaxCents   = 60.0f;   // vibrato maximal (crête)
+    static constexpr float kTimingMaxMs   = 4.0f;    // dérive de timing maximale (crête)
+    static constexpr float kDelayMs       = 10.0f;   // retard de base = latence du plugin
 
     void prepare (double sampleRate)
     {
@@ -83,7 +83,7 @@ public:
         const float tByp = p.bypass ? 1.f : 0.f;
         const float tAb  = p.ab ? 1.f : 0.f;
         const double twoPi = 6.283185307179586;
-        const double fP[3] = { 0.37, 0.91, 1.63 };   // Hz : dérives de hauteur
+        const double fP[3] = { 0.70, 1.70, 3.10 };   // Hz : dérives de hauteur
         const double fT[2] = { 0.11, 0.23 };         // Hz : dérive de timing
         const float  cents2ratio = 1.0f / 1731.234f; // 1 cent = ln(2)/1200 de variation relative
 
@@ -110,7 +110,7 @@ public:
             // détection de note tenue : niveau audible et stable
             env += (mono > env ? cEnvAtk : cEnvRel) * (mono - env);
             envSlow += cEnvSlow * (env - envSlow);
-            const bool held = env > 0.003f && std::abs (env - envSlow) < 0.25f * envSlow;
+            const bool held = env > 0.002f && std::abs (env - envSlow) < 0.40f * envSlow;
             sus += ((held ? 1.f : 0.f) - sus) * (held ? cSusUp : cSusDn);
 
             // modulation du retard (en secondes)
