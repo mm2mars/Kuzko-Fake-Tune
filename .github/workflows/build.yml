@@ -1,0 +1,25 @@
+name: Build Kuzko Fake Tune VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Get-ChildItem -Path build -Recurse -Directory -Filter *.vst3 | ForEach-Object { Copy-Item -Recurse $_.FullName dist/ }
+          Get-ChildItem dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kuzko-Fake-Tune-VST3
+          path: dist
